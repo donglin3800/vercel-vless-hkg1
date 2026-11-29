@@ -1,0 +1,1 @@
+{"dependencies":{"ws":"^8.18.0"},"engines":{"node":">=20"},"name":"vercel-vless-hkg1","private":true,"scripts":{"start":"node api/index.js","test":"node test/local-test.js"},"version":"1.0.0"}
