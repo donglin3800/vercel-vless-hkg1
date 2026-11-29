@@ -208,6 +208,8 @@ const server = http.createServer((req, res) => {
     res.end(JSON.stringify({ ok: true, region: process.env.VERCEL_REGION || 'local' }));
     return;
   }
+  // Any other path that reaches this function (/, /api/index, /api/index.js
+  // after a Vercel rewrite) is the plain health page.
   res.writeHead(200, { 'content-type': 'text/plain; charset=utf-8' });
   res.end('ok\n');
 });
@@ -215,12 +217,10 @@ const server = http.createServer((req, res) => {
 const wss = new WebSocketServer({ noServer: true, maxPayload: 16 * 1024 * 1024 });
 
 server.on('upgrade', (req, socket, head) => {
-  const path = (req.url || '/').split('?')[0];
-  if (path !== WS_PATH) {
-    socket.write('HTTP/1.1 404 Not Found\r\n\r\n');
-    socket.destroy();
-    return;
-  }
+  // Accept the upgrade on any path that reaches this function. Vercel
+  // rewrites /ws -> /api/index, so the function may see the rewritten
+  // path instead of /ws; the VLESS UUID check in handleConnection is
+  // the real authentication, not the path.
   wss.handleUpgrade(req, socket, head, (ws) => handleConnection(ws, req));
 });
 
