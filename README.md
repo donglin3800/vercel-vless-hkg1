@@ -12,7 +12,9 @@ A VLESS relay over WebSocket, running as a Vercel Function:
   and relays bytes both ways;
 - UUID comes from the `VLESS_UUID` environment variable — it is never
   in this repo;
-- `GET /` returns `ok`, `GET /health` returns `{ok:true}`.
+- `GET /` returns `ok`, `GET /health` returns `{ok:true}`. Vercel only
+  routes `/api/index.js` to the function by itself, so `vercel.json`
+  rewrites `/`, `/health` and `/ws` to `/api/index`;
 
 ## Deploy
 
